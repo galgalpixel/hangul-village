@@ -88,14 +88,18 @@ const noteLen = () => S.len || (lv() < 2 ? 1 : lv() < 4 ? 2 : lv() < 6 ? 3 : 4);
 function newOrder() {
   const L = noteLen(), used = S.ord.flatMap(o => o.it.map(a => a[0])), g = goods().filter(c => !used.includes(c)), lo = shuf(g).sort((a, b) => (S.cnt[a] || 0) - (S.cnt[b] || 0)).slice(0, 4), a = any(lo); if (!a) return null;
   const n = L < 2 ? 1 : 1 + (Math.random() * (has('기차역') ? 3 : 2) | 0), b = L === 4 && Math.random() < .7 ? any(lo.filter(c => c !== a)) : null;
-  const it = b ? [[a, 1], [b, 1]] : [[a, n]], say1 = `${a} ${NUM[n]}\u00a0개`;
+  const it = b ? [[a, 1], [b, 1]] : [[a, n]];
   const face = any(WHO.slice(0, 2 + lv()).filter(w => !S.ord.some(o => o.who === w)));
-  return { who: face, it, tx: b ? `${rang(a)} ${b} 주세요` : L < 2 ? a : L < 3 ? say1 : `${say1} 주세요`, bad: 0 };
+  return { who: face, it, L, bad: 0 };
 }
+// 쪽지: 눈으로는 '오이3'처럼 숫자로 보고, 소리로는 '오이 세 개'로 듣는다
+const len = o => o.L || (/주세요/.test(o.tx) ? o.it.length > 1 ? 4 : 3 : / /.test(o.tx) ? 2 : 1);
+const noteHtml = o => { const [[a, n], b] = o.it, L = len(o); return b ? `${rang(a)} ${b[0]} 주세요` : L < 2 ? a : `<span class="qty">${a}<em>${n}</em></span>${L > 2 ? ' 주세요' : ''}`; };
+const noteSay = o => { const [[a, n], b] = o.it, L = len(o); return b ? `${rang(a)} ${b[0]} 주세요` : L < 2 ? a : `${a} ${NUM[n]} 개${L > 2 ? ' 주세요' : ''}`; };
 const slots = () => lv() ? 3 : 2, ready = o => o.it.every(([c, n]) => (S.barn[c] || 0) >= n);
 function orders() {
   while (S.ord.length < slots()) { const o = newOrder(); if (!o) break; S.ord.push(o); } save();
-  $('ord').innerHTML = S.ord.map((o, i) => `<button data-o="${i}" class="${ready(o) ? 'can' : ''}">${svg(ART[o.who])}<span>${o.tx}</span></button>`).join('') + (slots() < 3 ? '<button class="none" disabled>집을 지으면 이웃이 와요</button>' : ''); hud();
+  $('ord').innerHTML = S.ord.map((o, i) => `<button data-o="${i}" class="${ready(o) ? 'can' : ''}">${svg(ART[o.who])}<span>${noteHtml(o)}</span></button>`).join('') + (slots() < 3 ? '<button class="none" disabled>집을 지으면 이웃이 와요</button>' : ''); hud();
 }
 $('ord').onclick = e => { const b = e.target.closest('[data-o]'); if (b) give(+b.dataset.o); };
 // 쪽지를 읽고 창고에서 그림을 골라 바구니에 담는다. 맞는 것을 담았는지는 가져다줄 때만 알려 준다
@@ -103,16 +107,16 @@ function give(i) {
   const o = S.ord[i], bk = [];
   const draw = () => {
     const stock = goods().filter(c => (S.barn[c] || 0) > 0 || bk.includes(c));
-    sheet(`<div class="note">${svg(ART[o.who])}<p>${o.tx}</p>${HEAR}</div><div class="bask">${bk.length ? bk.map((c, k) => `<button data-k="${k}" aria-label="바구니에서 빼기">${svg(ART[c])}</button>`).join('') : '바구니에 담아 줘'}</div><button class="big" id="go" ${bk.length ? '' : 'disabled'}>가져다주기</button><div class="barn">${stock.length ? stock.map(c => { const n = (S.barn[c] || 0) - bk.filter(q => q === c).length; return `<button data-c="${c}" aria-label="창고 물건" ${n > 0 && bk.length < 6 ? '' : 'disabled'}>${svg(ART[c])}<i>${n}</i></button>`; }).join('') : ''}</div>${stock.length ? '' : '<span>창고가 비었어. 밭에 심어 보자!</span>'}`);
-    $('sheet').querySelector('.hear').onclick = () => { o.ear = 1; say(o.tx); };
+    sheet(`<div class="note">${svg(ART[o.who])}<p>${noteHtml(o)}</p>${o.bad ? HEAR : ''}</div><div class="bask">${bk.length ? bk.map((c, k) => `<button data-k="${k}" aria-label="바구니에서 빼기">${svg(ART[c])}</button>`).join('') : '바구니에 담아 줘'}</div><button class="big" id="go" ${bk.length ? '' : 'disabled'}>가져다주기</button><div class="barn">${stock.length ? stock.map(c => { const n = (S.barn[c] || 0) - bk.filter(q => q === c).length; return `<button data-c="${c}" aria-label="창고 물건" ${n > 0 && bk.length < 6 ? '' : 'disabled'}>${svg(ART[c])}<i>${n}</i></button>`; }).join('') : ''}</div>${stock.length ? '' : '<span>창고가 비었어. 밭에 심어 보자!</span>'}`);
+    if (o.bad) $('sheet').querySelector('.hear').onclick = () => say(noteSay(o));   // 스피커는 한 번 틀린 뒤에만 나온다
     $('sheet').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { bk.push(b.dataset.c); beep([520]); draw(); });
     $('sheet').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { bk.splice(+b.dataset.k, 1); beep([400]); draw(); });
     $('go').onclick = () => {
       const ok = o.it.reduce((s, a) => s + a[1], 0) === bk.length && o.it.every(([c, n]) => bk.filter(q => q === c).length === n);
-      if (!ok) { o.bad++; save(); beep(BAD, 'square'); const kind = o.it.some(([c]) => !bk.includes(c)) || bk.some(c => !o.it.some(a => a[0] === c)); bk.length = 0; draw(); $('sheet').querySelector('.note').classList.add('no'); if (o.bad > 1) say(`잘 들어 봐! ${o.tx}!`); else { const t = kind ? '이게 아니야! 쪽지를 다시 읽어 줘!' : '개수가 달라! 다시 세어 줘!'; toast(t, 2200); say(t); } return; }
-      const n = bk.length, first = !o.bad, pay = first ? n * 3 + 2 + (o.it.length > 1 ? 2 : 0) + noteLen() : 1, card = $('ord').children[i];
-      for (const [c, k] of o.it) { S.barn[c] -= k; if (first && !o.ear) S.cnt[c] = (S.cnt[c] || 0) + 1; }
-      S.ord.splice(i, 1); shut(); money(pay, card); setTimeout(orders, 650); beep(GOOD); toast(first ? `고마워! 동전 ${pay}개!` : '고마워!'); say(first ? '고마워! 정말 잘 읽었어!' : '고마워!');
+      if (!ok) { o.bad++; save(); beep(BAD, 'square'); const kind = o.it.some(([c]) => !bk.includes(c)) || bk.some(c => !o.it.some(a => a[0] === c)); bk.length = 0; draw(); $('sheet').querySelector('.note').classList.add('no'); toast(kind ? '이게 아니야! 잘 들어 봐!' : '개수가 달라! 잘 들어 봐!', 2200); say(`${kind ? '이게 아니야!' : '개수가 달라!'} ${noteSay(o)}!`); return; }
+      const n = bk.length, first = !o.bad, pay = first ? n * 3 + 2 + (o.it.length > 1 ? 2 : 0) + len(o) : 0, card = $('ord').children[i];
+      for (const [c, k] of o.it) { S.barn[c] -= k; if (first) S.cnt[c] = (S.cnt[c] || 0) + 1; }
+      S.ord.splice(i, 1); shut(); money(pay, card); setTimeout(orders, 650); beep(GOOD); toast(first ? `고마워! 동전 ${pay}개!` : '고마워! 다음엔 읽고 맞혀 줘!'); say(first ? '고마워! 정말 잘 읽었어!' : '고마워!');
     };
   };
   draw();
