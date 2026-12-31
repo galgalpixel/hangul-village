@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>글자 마을</title>
+<meta name="description" content="씨앗 봉투와 쪽지를 읽어 농사를 짓고, 글자 벽돌로 건물을 세워 마을을 키우는 어린이용 한글 게임">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#a63d24">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--ink:#40261a;--paper:#fff8e6;--red:#c8482c;--dark:#8d2f1a;--sun:#ffcb3d;--soil:#8a5433;--grass:#86c566}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--grass);color:var(--ink);font:18px/1.3 Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(150px,36%) minmax(0,1fr) auto;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;padding:0;background:none}
+button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+svg{display:block}
+#top{position:fixed;inset:10px 12px auto;display:flex;gap:8px;z-index:4;pointer-events:none}#top>*{pointer-events:auto;background:var(--paper);border-radius:99px;height:44px;padding:0 14px;display:flex;align-items:center;gap:6px;font-size:17px}#top i{flex:1;background:none;pointer-events:none}#top svg{width:24px;height:24px}
+#town{position:relative;overflow-x:auto;overflow-y:hidden;background:#aee0f2;scrollbar-width:none}#town::-webkit-scrollbar{display:none}
+#land{position:relative;height:100%;width:max(100%,1120px)}#land>svg{position:absolute;inset:0;width:100%;height:100%}
+.bd{position:absolute;bottom:7%;width:118px;height:118px;transform-origin:50% 100%}.bd svg{width:100%;height:100%}.bd.up{bottom:26%;width:100px;height:100px}
+.bd.pop{animation:rise .7s}@keyframes rise{0%{transform:scale(.2,0)}60%{transform:scale(1.1,1.12)}}
+.lot{position:absolute;bottom:9%;width:96px;height:60px;border:3px dashed #ffffffa0;border-radius:14px}.lot.up{bottom:28%}
+.got{position:absolute;left:50%;top:-14px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:var(--paper);padding:6px;animation:bob 1.2s infinite alternate}@keyframes bob{to{transform:translateY(-6px)}}
+.sign{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:var(--paper);border-radius:12px;padding:3px 12px;font-size:24px;white-space:nowrap;z-index:3}
+#farm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;padding:14px;background:var(--grass);max-width:760px;width:100%;margin:auto;height:100%}
+.pl{position:relative;border-radius:20px;background:repeating-linear-gradient(0deg,#0000 0 16px,#0000001c 16px 21px),var(--soil);box-shadow:inset 0 5px 0 #0000002e,0 4px 0 #5f9e46;display:grid;place-items:center;overflow:hidden}
+.pl.wet{background-color:#6b3d24}.pl>svg{width:min(78%,96px);height:auto;aspect-ratio:1;max-height:86%}.pl b{position:absolute;left:6px;bottom:5px;background:#ffe9bd;border-radius:8px;padding:0 8px;font-weight:400;font-size:17px}
+.pl .plus{font-size:44px;color:#ffffff70;line-height:1}.pl .drop{position:absolute;right:6px;top:6px;width:42px;height:42px;border-radius:50%;background:var(--paper);padding:7px;animation:bob .7s infinite alternate}.pl.ripe>svg{animation:bob .8s infinite alternate}.pl.lock{background:#74b356;box-shadow:none;color:#ffffffc0;font-size:16px;text-align:center;padding:6px}
+#bar{background:var(--red);padding:12px 12px max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;z-index:3}
+#ord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ord button{background:var(--paper);border-radius:16px;padding:6px 4px;display:grid;justify-items:center;align-content:start;gap:3px;font-size:19px;line-height:1.15;min-height:98px;box-shadow:0 5px 0 var(--dark);word-break:keep-all}#ord svg{width:44px;height:44px}#ord .can{outline:4px solid var(--sun)}#ord .none{background:#ffffff26;box-shadow:none;color:#ffffffa0;font-size:15px;align-content:center;cursor:default}
+#build{width:84px;border-radius:16px;background:var(--sun);box-shadow:0 5px 0 #b98212;display:grid;place-content:center;justify-items:center;font-size:20px;gap:2px}#build svg{width:40px;height:40px}#build.go{animation:bob .7s infinite alternate}
+#sheet{position:fixed;inset:auto 0 0;margin:auto;width:min(620px,100%);max-height:82%;overflow:auto;background:var(--paper);border-radius:28px 28px 0 0;border-top:8px solid var(--red);padding:16px 14px max(18px,env(safe-area-inset-bottom));z-index:6;display:grid;gap:14px;justify-items:center}
+#shade{position:fixed;inset:0;background:#40261a66;z-index:5}
+#sheet h2{margin:0;font-weight:400;font-size:25px;line-height:1.15;text-align:center;padding-inline:46px}#sheet .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#efdcb6;font-size:20px}
+.seeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:420px}
+.seeds button{min-height:96px;border-radius:14px 14px 20px 20px;background:linear-gradient(#e2b56b 0 18px,#f3cf8d 18px);font-size:34px;box-shadow:0 5px 0 #b98a45;padding-top:16px}
+.note{display:flex;gap:10px;align-items:center;max-width:100%;padding-right:44px}.note>svg{width:76px;height:76px;flex:none}.note p{margin:0;background:#fff;border-radius:16px;border:3px solid #ecd9ae;padding:10px 16px;font-size:30px;line-height:1.2;word-break:keep-all}.hear{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);padding:10px}
+.barn{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:9px;width:100%}.barn button{position:relative;background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 0 #e4cf9f}.barn svg{width:min(62px,100%);height:auto;aspect-ratio:1;margin:auto}.barn i{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:16px;background:var(--ink);color:#fff;border-radius:99px;padding:0 8px}.barn button:disabled{opacity:.35;cursor:default}
+.bask{min-height:78px;width:100%;border-radius:20px;background:#e6bd7c;border:4px solid #b98a45;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:6px;color:#7c5622}.bask button{width:58px;height:58px}.bask svg{width:100%;height:100%}.no{animation:no .4s}@keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.big{background:var(--red);color:#fff;font-size:24px;padding:12px 34px;border-radius:20px;box-shadow:0 5px 0 var(--dark)}.big:disabled{opacity:.4}
+.plans{display:grid;gap:10px;width:100%}.plans button{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:8px 14px 8px 8px;box-shadow:0 4px 0 #e4cf9f;font-size:26px;text-align:left}.plans svg{width:72px;height:72px}.plans small{display:block;font-size:15px;color:#7c5a3c;line-height:1.3}.plans em{font-style:normal;font-size:20px;display:flex;align-items:center;gap:4px}.plans em svg{width:22px;height:22px}.plans .far{opacity:.5}
+.site{position:relative;width:170px;height:170px}.site svg{position:absolute;inset:0;width:100%;height:100%}.site .sh{filter:brightness(0) opacity(.14)}.site .re{transition:clip-path .5s}
+.wall{display:flex;gap:7px}.wall span{width:62px;height:54px;border-radius:10px;border:3px dashed #c9a36a;display:grid;place-items:center;font-size:38px;line-height:1;color:#c9b48a}.wall .ok{background:var(--red);border:0;color:#fff;box-shadow:0 5px 0 var(--dark)}
+.brk{display:flex;gap:12px}.brk button{width:88px;height:72px;border-radius:12px;background:#d9653f;color:#fff;font-size:44px;line-height:1;box-shadow:0 6px 0 #97391c}.brk .glow{animation:gl .6s infinite alternate}@keyframes gl{to{box-shadow:0 0 0 9px var(--sun)}}.brk .off{opacity:.3}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;border-radius:20px;padding:10px 22px;font-size:26px;z-index:8;text-align:center;max-width:calc(100% - 24px);pointer-events:none;word-break:keep-all}
+.fly{position:fixed;width:46px;height:46px;z-index:9;pointer-events:none;transition:transform .7s ease-in,opacity .7s}
+dialog{border:0;border-radius:24px;background:var(--paper);color:var(--ink);width:min(480px,calc(100% - 24px));max-height:90%;padding:20px;font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR",sans-serif}dialog::backdrop{background:#40261aa0}dialog h2{font:26px/1.1 Jua,sans-serif;margin:0 0 10px}dialog p{margin:8px 0}dialog label{display:grid;gap:4px;margin:12px 0}select{font:inherit;height:46px;border:2px solid #cdb487;border-radius:12px;background:#fff;color:var(--ink);padding:0 10px}#log{display:flex;flex-wrap:wrap;gap:6px}#log b{background:#f3e2bd;border-radius:9px;padding:3px 9px;font-weight:500}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.row button{min-height:46px;border-radius:12px;padding:0 16px;background:#f0ddb4}.row .pri{background:var(--red);color:#fff}
+@media(min-width:760px) and (orientation:landscape){body{grid-template:minmax(0,46%) minmax(0,1fr)/minmax(0,1fr) 400px}#town{grid-column:1/3}#bar{grid-template:minmax(0,1fr) 76px/1fr;border-radius:24px 0 0 0}#ord button{align-content:center;font-size:23px}#ord svg{width:64px;height:64px}#build{width:100%;grid-auto-flow:column;align-items:center}.bd{width:150px;height:150px}.bd.up{width:126px;height:126px}#farm{padding:16px 20px}}
+@media(max-height:480px){.bd{width:84px;height:84px}.bd.up{width:70px;height:70px}#ord button{min-height:0!important;font-size:15px!important;align-content:center}#ord svg{width:30px!important;height:30px!important}#bar{grid-template:minmax(0,1fr)/minmax(0,1fr) 64px!important;padding:8px!important}#build{width:64px!important;grid-auto-flow:row!important;font-size:16px}#farm{gap:6px;padding:8px!important}#top>*{height:36px}#toast{top:50px;font-size:20px}.site{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<section id="town" aria-label="마을"><div id="land"></div></section>
+<section id="farm" aria-label="밭"></section>
+<footer id="bar"><div id="ord"></div><button id="build"></button></footer>
+<div id="top"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f2a91f"/><circle cx="12" cy="12" r="7.500" fill="#ffd45a"/></svg><b id="coin" style="font-weight:400">0</b></span><i></i><button id="mute" aria-pressed="false">소리 켬</button><button id="adult">어른</button></div>
+<div id="shade" hidden></div><section id="sheet" hidden></section><div id="toast" role="status" hidden></div>
+<dialog id="dlg"><h2>어른을 위한 안내</h2>
+<p>씨앗 봉투와 주민의 쪽지에는 <strong>글자만</strong> 있어요. 읽고 심고, 읽고 가져다주면 돈이 생기고, 그 돈으로 건물을 지어요. 다른 씨앗을 심어도 벌은 없어요. 읽은 대로 그 작물이 자랄 뿐이에요.</p>
+<label>쪽지 길이<select id="len"><option value="0">자동 (건물을 지을수록 길어져요)</option><option value="1">낱말 하나 (당근)</option><option value="2">개수까지 (당근 두 개)</option><option value="3">문장 (당근 두 개 주세요)</option><option value="4">두 가지 (당근이랑 무 주세요)</option></select></label>
+<label>자라는 빠르기<select id="pace"><option value="1.6">천천히</option><option value="1">보통</option><option value="0.6">빠르게</option></select></label>
+<p><strong id="sum"></strong></p><div id="log"></div>
+<div class="row"><button class="pri" id="close">닫기</button><button id="test">소리 들어 보기</button><button id="reset">처음부터 다시</button></div></dialog>
+<script src="voice.js"></script><script src="art.js"></script><script src="village.js"></script>
+</body></html>
