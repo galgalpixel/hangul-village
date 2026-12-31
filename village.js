@@ -11,19 +11,20 @@ const DROP = svg(pa('M50 6Q84 48 84 66q0 28-34 28T16 66Q16 48 50 6z', '#3fa9e0')
 const CROP = [['무', 0, 9], ['오이', 0, 11], ['가지', 0, 12], ['파', 1, 10], ['고추', 1, 12], ['토마토', 2, 14], ['포도', 2, 15], ['배추', 3, 15], ['고구마', 3, 17], ['콩', 4, 13], ['당근', 4, 15], ['감자', 5, 16], ['딸기', 5, 17], ['수박', 6, 20], ['호박', 6, 19], ['양파', 7, 17], ['옥수수', 7, 21]];
 const wall = (a, b) => pa('M16 46h68v48H16z', a) + pa('M62 46h22v48H62z', b), roof = (a, b) => pa('M50 10L98 50H2z', a) + pa('M50 10L98 50H70z', b), door = pa('M40 64h20v30H40z', '#7a4b2a') + el(55, 80, 2, 2, '#ffd44a'), win = (x, c = '#a9e2fb') => pa(`M${x} 58h13v14H${x}z`, c);
 const BUILD = [
-  ['집', 10, '새 이웃이 이사 와요', wall('#fff0cf', '#ead2a2') + roof('#e5533a', '#b93020') + pa('M72 14h10v20L72 26z', '#a8673c') + door + win(22) + win(66)],
-  ['우물', 22, '물을 저절로 줘요', pa('M20 34h7v36h-7zM73 34h7v36h-7z', '#8a5a3a') + pa('M50 6L92 36H8z', '#c98a45') + pa('M50 6L92 36H68z', '#a36a2c') + ln('M50 34v20', '#5b4a42', 3) + pa('M42 52h16l-3 12H45z', '#7a8596') + el(50, 68, 36, 9, '#3fa9e0') + pa('M14 66h72v22q-36 14-72 0z', '#b7bdc9') + pa('M66 66h20v22q-10 5-22 6 6-12 2-28z', '#949cab') + ln('M16 78q34 10 68 0M34 72v10M58 82v10', '#7f8797', 2.500)],
-  ['목장', 36, '우유가 나와요', pa('M14 44L30 18h40l16 26v50H14z', '#d8492f') + pa('M70 18l16 26v50H66z', '#ab3420') + ln('M14 44L30 18h40l16 26', '#fff', 5) + pa('M34 54h32v40H34z', '#fff0cf') + ln('M34 54l32 40M66 54L34 94', '#d8492f', 4) + el(50, 34, 8, 8, '#fff0cf') + ln('M0 82h14M0 92h14M86 82h14M86 92h14M6 76v20M94 76v20', '#c98a45', 4)],
-  ['빵집', 52, '빵을 구워요', wall('#ffe0b0', '#eac284') + pa('M10 30h80v20H10z', '#b5652f') + pa('M10 48h80v8q-7 10-13.300 0-6.700 10-13.300 0-6.700 10-13.400 0-6.700 10-13.300 0-6.700 10-13.300 0-6.700 10-13.400 0z', '#fff') + pa('M10 48h13.300v8q-6.700 8-13.300 0zM36.700 48H50v8q-6.700 8-13.300 0zM63.300 48h13.400v8q-6.700 8-13.400 0z', '#e5533a') + `<g transform="translate(34 2) scale(.32)">${ART.빵}</g>` + door + win(20) + win(68)],
-  ['꽃집', 70, '꽃이 피어요', wall('#f7dff0', '#e0bad4') + roof('#5fae6a', '#3f8a4c') + door + win(22) + win(66) + el(50, 38, 8, 8, '#ff7fae') + el(50, 38, 3, 3, '#ffe27a') + [18, 28, 72, 82].map((x, i) => ln(`M${x} 94v-10`, '#3c9a55', 3) + el(x, 82, 5, 5, ['#ff7fae', '#ffd44a', '#b98be6', '#ff9d7a'][i])).join('')],
-  ['방앗간', 92, '작물이 빨리 자라요', pa('M34 36h32l10 58H24z', '#fff6e6') + pa('M56 36h10l10 58H58z', '#e3cfa6') + pa('M30 38Q50 12 70 38z', '#7a4b9a') + pa('M42 72h16v22H42z', '#7a4b2a') + `<g transform="rotate(20 50 40)">${[0, 90, 180, 270].map(r => `<g transform="rotate(${r} 50 40)"><path d="M48 40h12v34H48z" fill="#fff" stroke="#b98a4a" stroke-width="2.500"/></g>`).join('')}</g>` + el(50, 40, 5, 5, '#c8482c')],
-  ['학교', 116, '긴 문장을 배워요', pa('M4 50h92v44H4z', '#ffe9b0') + pa('M70 50h26v44H70z', '#ecca7c') + pa('M34 34h32v60H34z', '#fff6da') + pa('M50 12L72 36H28z', '#3f7fc4') + el(50, 44, 7, 7, '#fff') + ln('M50 40v4h3', '#40261a', 2) + pa('M42 70h16v24H42z', '#3f7fc4') + [10, 21, 72, 83].map(x => pa(`M${x} 62h8v12h-8z`, '#8fd0f0')).join('') + ln('M50 12V0', '#7a5340', 3) + pa('M50 0l14 4-14 5z', '#e5432d')],
-  ['기차역', 150, '큰 주문이 들어와요', pa('M4 46h92v30H4z', '#f2c9a0') + pa('M0 40q50-34 100 0v8H0z', '#a63d24') + pa('M62 22q22 5 38 18v8H70z', '#7f2b17') + el(50, 36, 9, 9, '#fff') + ln('M50 31v5h4', '#40261a', 2) + pa('M14 56h14v20H14zM72 56h14v20H72z', '#8fd0f0') + pa('M40 54h20v22H40z', '#7a4b2a') + pa('M0 76h100v8H0z', '#b7bdc9') + ln('M0 90h100M8 86v10M28 86v10M48 86v10M68 86v10M88 86v10', '#6b4a35', 3)],
+  ['집', 20, '새 이웃이 이사 와요', wall('#fff0cf', '#ead2a2') + roof('#e5533a', '#b93020') + pa('M72 14h10v20L72 26z', '#a8673c') + door + win(22) + win(66)],
+  ['우물', 32, '물을 저절로 줘요', pa('M20 34h7v36h-7zM73 34h7v36h-7z', '#8a5a3a') + pa('M50 6L92 36H8z', '#c98a45') + pa('M50 6L92 36H68z', '#a36a2c') + ln('M50 34v20', '#5b4a42', 3) + pa('M42 52h16l-3 12H45z', '#7a8596') + el(50, 68, 36, 9, '#3fa9e0') + pa('M14 66h72v22q-36 14-72 0z', '#b7bdc9') + pa('M66 66h20v22q-10 5-22 6 6-12 2-28z', '#949cab') + ln('M16 78q34 10 68 0M34 72v10M58 82v10', '#7f8797', 2.500)],
+  ['목장', 48, '우유가 나와요', pa('M14 44L30 18h40l16 26v50H14z', '#d8492f') + pa('M70 18l16 26v50H66z', '#ab3420') + ln('M14 44L30 18h40l16 26', '#fff', 5) + pa('M34 54h32v40H34z', '#fff0cf') + ln('M34 54l32 40M66 54L34 94', '#d8492f', 4) + el(50, 34, 8, 8, '#fff0cf') + ln('M0 82h14M0 92h14M86 82h14M86 92h14M6 76v20M94 76v20', '#c98a45', 4)],
+  ['빵집', 66, '빵을 구워요', wall('#ffe0b0', '#eac284') + pa('M10 30h80v20H10z', '#b5652f') + pa('M10 48h80v8q-7 10-13.300 0-6.700 10-13.300 0-6.700 10-13.400 0-6.700 10-13.300 0-6.700 10-13.300 0-6.700 10-13.400 0z', '#fff') + pa('M10 48h13.300v8q-6.700 8-13.300 0zM36.700 48H50v8q-6.700 8-13.300 0zM63.300 48h13.400v8q-6.700 8-13.400 0z', '#e5533a') + `<g transform="translate(34 2) scale(.32)">${ART.빵}</g>` + door + win(20) + win(68)],
+  ['꽃집', 86, '꽃이 피어요', wall('#f7dff0', '#e0bad4') + roof('#5fae6a', '#3f8a4c') + door + win(22) + win(66) + el(50, 38, 8, 8, '#ff7fae') + el(50, 38, 3, 3, '#ffe27a') + [18, 28, 72, 82].map((x, i) => ln(`M${x} 94v-10`, '#3c9a55', 3) + el(x, 82, 5, 5, ['#ff7fae', '#ffd44a', '#b98be6', '#ff9d7a'][i])).join('')],
+  ['방앗간', 108, '작물이 빨리 자라요', pa('M34 36h32l10 58H24z', '#fff6e6') + pa('M56 36h10l10 58H58z', '#e3cfa6') + pa('M30 38Q50 12 70 38z', '#7a4b9a') + pa('M42 72h16v22H42z', '#7a4b2a') + `<g transform="rotate(20 50 40)">${[0, 90, 180, 270].map(r => `<g transform="rotate(${r} 50 40)"><path d="M48 40h12v34H48z" fill="#fff" stroke="#b98a4a" stroke-width="2.500"/></g>`).join('')}</g>` + el(50, 40, 5, 5, '#c8482c')],
+  ['학교', 132, '긴 문장을 배워요', pa('M4 50h92v44H4z', '#ffe9b0') + pa('M70 50h26v44H70z', '#ecca7c') + pa('M34 34h32v60H34z', '#fff6da') + pa('M50 12L72 36H28z', '#3f7fc4') + el(50, 44, 7, 7, '#fff') + ln('M50 40v4h3', '#40261a', 2) + pa('M42 70h16v24H42z', '#3f7fc4') + [10, 21, 72, 83].map(x => pa(`M${x} 62h8v12h-8z`, '#8fd0f0')).join('') + ln('M50 12V0', '#7a5340', 3) + pa('M50 0l14 4-14 5z', '#e5432d')],
+  ['기차역', 165, '큰 주문이 들어와요', pa('M4 46h92v30H4z', '#f2c9a0') + pa('M0 40q50-34 100 0v8H0z', '#a63d24') + pa('M62 22q22 5 38 18v8H70z', '#7f2b17') + el(50, 36, 9, 9, '#fff') + ln('M50 31v5h4', '#40261a', 2) + pa('M14 56h14v20H14zM72 56h14v20H72z', '#8fd0f0') + pa('M40 54h20v22H40z', '#7a4b2a') + pa('M0 76h100v8H0z', '#b7bdc9') + ln('M0 90h100M8 86v10M28 86v10M48 86v10M68 86v10M88 86v10', '#6b4a35', 3)],
 ];
 const BN = BUILD.map(b => b[0]), MAKE = { 목장: '우유', 빵집: '빵', 꽃집: '꽃' }, WHO = ['토끼', '곰', '여우', '돼지', '너구리', '고양이', '강아지', '오리', '판다', '양'];
 const NUM = ['', '한', '두', '세'];
 
-const blank = () => ({ coin: 0, bd: [], pl: [], barn: {}, ord: [], cnt: {}, mk: {}, len: 0, pace: 1, mute: 0, tip: 0 });
+const START = 10, SEED_COST = 1;   // 처음 동전, 씨앗 값
+const blank = () => ({ coin: START, bd: [], pl: [], barn: {}, ord: [], cnt: {}, mk: {}, len: 0, pace: 1, mute: 0, tip: 0 });
 let S = blank();
 try { S = { ...S, ...JSON.parse(localStorage.getItem('hangulvillage') || '{}') }; } catch (e) {}
 const save = () => { try { localStorage.setItem('hangulvillage', JSON.stringify(S)); } catch (e) {} };
@@ -41,7 +42,7 @@ const SPOT = [40, 170, 300, 430, 560, 690, 820, 950];
 function town(fresh) {
   $('land').innerHTML = `<svg viewBox="0 0 1120 300" preserveAspectRatio="none"><defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#8fd3ef"/><stop offset="1" stop-color="#fff1c9"/></linearGradient></defs><path fill="url(#k)" d="M0 0h1120v300H0z"/><circle cx="930" cy="92" r="30" fill="#fff6d0"/><g fill="#fff" opacity=".9"><ellipse cx="150" cy="96" rx="60" ry="15"/><ellipse cx="180" cy="84" rx="36" ry="16"/><ellipse cx="560" cy="74" rx="70" ry="14"/><ellipse cx="530" cy="62" rx="34" ry="15"/><ellipse cx="1040" cy="60" rx="50" ry="12"/></g><path d="M0 190q160-70 330-20t330-30 460 24v136H0z" fill="#b5dd94"/><path d="M0 226q210-44 450-10t430-16 240 14v86H0z" fill="#9bd077"/><path d="M0 262q280-26 560-6t560-6v50H0z" fill="#86c566"/><path d="M0 282q280-22 560-4t560-6v12q-280-8-560 4T0 294z" fill="#ecd7a4"/></svg>` +
     BUILD.map((b, i) => { const up = i % 2 ? ' up' : ''; return has(b[0]) ? `<button class="bd${up}${fresh === b[0] ? ' pop' : ''}" style="left:${SPOT[i]}px" data-b="${b[0]}" aria-label="${b[0]}">${svg(b[3])}${(S.mk[b[0]] || {}).n ? `<span class="got">${svg(ART[MAKE[b[0]]])}</span>` : ''}</button>` : `<div class="lot${up}" style="left:${SPOT[i] + 10}px"></div>`; }).join('') +
-    WHO.slice(0, 2 + lv()).map((w, i) => `<div style="position:absolute;bottom:${1 + i % 2 * 3}%;left:${SPOT[i % 8] + 88 + (i > 7 ? 30 : 0)}px;width:40px" aria-hidden="true">${svg(ART[w])}</div>`).join('');
+    WHO.slice(0, 1 + lv()).map((w, i) => `<div style="position:absolute;bottom:${1 + i % 2 * 3}%;left:${SPOT[i % 8] + 88 + (i > 7 ? 30 : 0)}px;width:40px" aria-hidden="true">${svg(ART[w])}</div>`).join('');
 }
 $('land').onclick = e => {
   const b = e.target.closest('[data-b]'); if (!b) return; const n = b.dataset.b, m = S.mk[n];
@@ -76,11 +77,16 @@ function sheet(html) { $('sheet').innerHTML = html + '<button class="x" aria-lab
 function shut() { $('sheet').hidden = $('shade').hidden = true; $('sheet').innerHTML = ''; }
 $('shade').onclick = shut;
 // 씨앗 고르기: 봉투에는 글자만 있다. 주문에 필요한 작물이 꼭 하나는 들어간다
+// 동전도, 자라는 작물도, 가져다줄 것도 없으면 이웃이 씨앗 하나를 나눠 준다(게임이 막히지 않게)
+const gift = () => S.coin < SEED_COST && !S.pl.some(Boolean) && !S.ord.some(ready);
 function seeds(i) {
+  const free = gift();
+  if (S.coin < SEED_COST && !free) { const t = S.ord.some(ready) ? '동전이 없어! 이웃에게 가져다주자!' : '동전이 없어! 작물을 거둬서 이웃에게 주자!'; beep(BAD, 'square'); toast(t, 2600); say(t); return; }
   const o = open(), need = [...new Set(S.ord.flatMap(q => q.it.map(a => a[0])).filter(c => o.includes(c) && !(S.barn[c] > 0) && !S.pl.some(p => p && p.c === c)))], rest = shuf(o.filter(c => !need.includes(c)));
   const four = shuf([...shuf(need).slice(0, 3), ...rest].slice(0, 4));
-  sheet(`<h2>어떤 씨앗을 심을까?</h2><div class="seeds">${four.map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>`);
-  $('sheet').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.pl[i] = { c: b.dataset.c, t: Date.now(), w: 0 }; save(); shut(); plot(i); beep([440, 520]); say(`${b.dataset.c}!`); });
+  if (free) say('이웃이 씨앗 하나를 나눠 줬어!');
+  sheet(`<h2>어떤 씨앗을 심을까?</h2><span class="cost">${free ? '이웃이 씨앗 하나를 나눠 줬어!' : `${COIN} 씨앗 하나에 동전 ${SEED_COST}개`}</span><div class="seeds">${four.map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (!free) S.coin -= SEED_COST; S.pl[i] = { c: b.dataset.c, t: Date.now(), w: 0 }; save(); hud(); shut(); plot(i); beep([440, 520]); say(`${b.dataset.c}!`); });
 }
 
 // ---------- 주문
@@ -89,17 +95,17 @@ function newOrder() {
   const L = noteLen(), used = S.ord.flatMap(o => o.it.map(a => a[0])), g = goods().filter(c => !used.includes(c)), lo = shuf(g).sort((a, b) => (S.cnt[a] || 0) - (S.cnt[b] || 0)).slice(0, 4), a = any(lo); if (!a) return null;
   const n = L < 2 ? 1 : 1 + (Math.random() * (has('기차역') ? 3 : 2) | 0), b = L === 4 && Math.random() < .7 ? any(lo.filter(c => c !== a)) : null;
   const it = b ? [[a, 1], [b, 1]] : [[a, n]];
-  const face = any(WHO.slice(0, 2 + lv()).filter(w => !S.ord.some(o => o.who === w)));
+  const face = any(WHO.slice(0, 1 + lv()).filter(w => !S.ord.some(o => o.who === w)));
   return { who: face, it, L, bad: 0 };
 }
 // 쪽지: 눈으로는 '오이3'처럼 숫자로 보고, 소리로는 '오이 세 개'로 듣는다
 const len = o => o.L || (/주세요/.test(o.tx) ? o.it.length > 1 ? 4 : 3 : / /.test(o.tx) ? 2 : 1);
 const noteHtml = o => { const [[a, n], b] = o.it, L = len(o); return b ? `${rang(a)} ${b[0]} 주세요` : L < 2 ? a : `<span class="qty">${a}<em>${n}</em></span>${L > 2 ? ' 주세요' : ''}`; };
 const noteSay = o => { const [[a, n], b] = o.it, L = len(o); return b ? `${rang(a)} ${b[0]} 주세요` : L < 2 ? a : `${a} ${NUM[n]} 개${L > 2 ? ' 주세요' : ''}`; };
-const slots = () => lv() ? 3 : 2, ready = o => o.it.every(([c, n]) => (S.barn[c] || 0) >= n);
+const slots = () => Math.min(3, 1 + lv()), ready = o => o.it.every(([c, n]) => (S.barn[c] || 0) >= n);
 function orders() {
   while (S.ord.length < slots()) { const o = newOrder(); if (!o) break; S.ord.push(o); } save();
-  $('ord').innerHTML = S.ord.map((o, i) => `<button data-o="${i}" class="${ready(o) ? 'can' : ''}">${svg(ART[o.who])}<span>${noteHtml(o)}</span></button>`).join('') + (slots() < 3 ? '<button class="none" disabled>집을 지으면 이웃이 와요</button>' : ''); hud();
+  $('ord').innerHTML = S.ord.map((o, i) => `<button data-o="${i}" class="${ready(o) ? 'can' : ''}">${svg(ART[o.who])}<span>${noteHtml(o)}</span></button>`).join('') + '<button class="none" disabled>건물을 지으면 이웃이 와요</button>'.repeat(3 - slots()); hud();
 }
 $('ord').onclick = e => { const b = e.target.closest('[data-o]'); if (b) give(+b.dataset.o); };
 // 쪽지를 읽고 창고에서 그림을 골라 바구니에 담는다. 맞는 것을 담았는지는 가져다줄 때만 알려 준다

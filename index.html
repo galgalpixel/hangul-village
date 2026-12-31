@@ -36,6 +36,7 @@ svg{display:block}
 #sheet h2{margin:0;font-weight:400;font-size:25px;line-height:1.15;text-align:center;padding-inline:46px}#sheet .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:#efdcb6;font-size:20px}
 .seeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:420px}
 .seeds button{min-height:96px;border-radius:14px 14px 20px 20px;background:linear-gradient(#e2b56b 0 18px,#f3cf8d 18px);font-size:34px;box-shadow:0 5px 0 #b98a45;padding-top:16px}
+.cost{display:flex;align-items:center;gap:6px;font-size:18px;color:#7c5a3c}.cost svg{width:24px;height:24px}
 .note{display:flex;gap:10px;align-items:center;max-width:100%;padding-right:44px}.note>svg{width:76px;height:76px;flex:none}.note p{margin:0;background:#fff;border-radius:16px;border:3px solid #ecd9ae;padding:10px 16px;font-size:30px;line-height:1.2;word-break:keep-all}.hear{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);padding:10px}
 .barn{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:9px;width:100%}.barn button{position:relative;background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 0 #e4cf9f}.barn svg{width:min(62px,100%);height:auto;aspect-ratio:1;margin:auto}.barn i{position:absolute;right:6px;bottom:4px;font-style:normal;font-size:16px;background:var(--ink);color:#fff;border-radius:99px;padding:0 8px}.barn button:disabled{opacity:.35;cursor:default}
 .qty{white-space:nowrap}.qty em{font-style:normal;color:var(--red);margin-left:2px}.note .qty em{font-size:1.15em}
@@ -58,7 +59,7 @@ dialog{border:0;border-radius:24px;background:var(--paper);color:var(--ink);widt
 <div id="top"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f2a91f"/><circle cx="12" cy="12" r="7.500" fill="#ffd45a"/></svg><b id="coin" style="font-weight:400">0</b></span><i></i><button id="mute" aria-pressed="false">소리 켬</button><button id="adult">어른</button></div>
 <div id="shade" hidden></div><section id="sheet" hidden></section><div id="toast" role="status" hidden></div>
 <dialog id="dlg"><h2>어른을 위한 안내</h2>
-<p>씨앗 봉투와 주민의 쪽지에는 <strong>글자만</strong> 있어요. 읽고 심고, 읽고 가져다주면 돈이 생기고, 그 돈으로 건물을 지어요. 쪽지는 처음엔 읽어 주지 않아요. 한 번 틀리면 소리로 들려주지만, 듣고 맞히면 동전은 없어요. 다른 씨앗을 심어도 벌은 없어요. 읽은 대로 그 작물이 자랄 뿐이에요.</p>
+<p>씨앗 봉투와 주민의 쪽지에는 <strong>글자만</strong> 있어요. 읽고 심고, 읽고 가져다주면 돈이 생기고, 그 돈으로 건물을 지어요. 쪽지는 처음엔 읽어 주지 않아요. 한 번 틀리면 소리로 들려주지만, 듣고 맞히면 동전은 없어요. 동전 10개로 시작하고 씨앗을 심을 때마다 1개씩 써요. 심기만 하면 동전이 떨어지니 쪽지를 읽고 가져다줘야 해요. 동전도 작물도 다 떨어지면 이웃이 씨앗을 하나 나눠 줘요.</p>
 <label>쪽지 길이<select id="len"><option value="0">자동 (건물을 지을수록 길어져요)</option><option value="1">낱말 하나 (당근)</option><option value="2">개수까지 (당근2)</option><option value="3">문장 (당근2 주세요)</option><option value="4">두 가지 (당근이랑 무 주세요)</option></select></label>
 <label>자라는 빠르기<select id="pace"><option value="1.6">천천히</option><option value="1">보통</option><option value="0.6">빠르게</option></select></label>
 <p><strong id="sum"></strong></p><div id="log"></div>
